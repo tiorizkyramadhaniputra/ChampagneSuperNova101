@@ -10,20 +10,20 @@ const slides = [
   {
     id: 1,
     image: "/assets/crsl1.JPG", 
-    title: "Empowering Student Voices",
-    subtitle: "Building a brighter future together through leadership and innovation.",
+    title: "Strengthening Our Stride",
+    subtitle: "Empowering awardees to grow through collaboration, leadership, and shared responsibility.",
   },
   {
     id: 2,
     image: "/assets/crsl2.JPG", 
     title: "Unity in Diversity",
-    subtitle: "Fostering an inclusive community for every student.",
+    subtitle: "Building a supportive and inclusive community across faculties and disciplines.",
   },
   {
     id: 3,
     image: "/assets/crsl3.JPG",
-    title: "Excellence in Action",
-    subtitle: "Driving change and making a tangible impact on campus.",
+    title: "Collective Impact",
+    subtitle: "Delivering sustainable contributions through strategic programs and community-oriented actions.",
   },
 ];
 
