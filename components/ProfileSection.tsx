@@ -18,7 +18,7 @@ export default function ProfileSection() {
           >
             <div className="relative aspect-[3/4] w-full max-w-md mx-auto rounded-2xl overflow-hidden shadow-2xl">
               <Image
-                src="/assets/DTK1.jpg"
+                src="/assets/DTK1.JPG"
                 alt="Inspiring Figure"
                 fill
                 className="object-cover"
