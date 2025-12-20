@@ -1,6 +1,6 @@
 "use client";
 
-import { Instagram, Linkedin, MessageCircle, Mail, Phone, MapPin } from "lucide-react";
+import { Instagram, Linkedin, MessageCircle, Mail, Phone, MapPin, InstagramIcon } from "lucide-react";
 import Link from "next/link";
 
 export default function Footer() {
@@ -35,15 +35,15 @@ export default function Footer() {
              <ul className="space-y-4 opacity-80">
                 <li className="flex items-center gap-3">
                     <Mail size={18} className="text-accent" />
-                    <a href="mailto:info@studentunion.id" className="text-sm hover:text-accent transition-colors">info@studentunion.id</a>
+                    <a href="dltkpyc.ugm@gmail.com" className="text-sm hover:text-accent transition-colors">dltkpyc.ugm@gmail.com</a>
                 </li>
                 <li className="flex items-center gap-3">
                     <MessageCircle size={18} className="text-accent" />
-                    <a href="https://wa.me/628123456789" className="text-sm hover:text-accent transition-colors">+62 812 3456 7890 (WhatsApp)</a>
+                    <a href="https://wa.me/6285710340059" className="text-sm hover:text-accent transition-colors">+62 857-1034-0059 (WhatsApp)</a>
                 </li>
                 <li className="flex items-center gap-3">
-                    <Phone size={18} className="text-accent" />
-                    <span className="text-sm">+62 274 123 456</span>
+                    <InstagramIcon size={18} className="text-accent" />
+                    <a href="hhttps://www.instagram.com/dltkpyc.ugm?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" className="text-sm hover:text-accent transition-colors">dltkpyc.ugm</a>
                 </li>
              </ul>
           </div>

@@ -1,11 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useState } from "react";
 
-/**
- * Data for Logo Symbols
- * Ensure these files exist in public/assets/
- */
 const elementPhilosophy = [
   {
     image: "/assets/Bunga.png", 
@@ -32,69 +29,113 @@ const elementPhilosophy = [
 const colorPhilosophy = [
   { color: "#004A73", name: "Navy Blue", meaning: "Represents stability, trust, and depth of knowledge. Closely aligned with UGM's institutional identity." },
   { color: "#E1AD1B", name: "Gold", meaning: "Signifies achievement, excellence, and prosperity. Inspired by the Purnomo Yusgiantoro Center (PYC)." },
-  { color: "#F4EED6", name: "Cream", meaning: "Represents sincerity, humility, and the commitment to philanthropy. Inspired by Dato' Low Tuck Kwong." },
+  { color: "#F5EED6", name: "Cream", meaning: "Represents sincerity, humility, and the commitment to philanthropy. Inspired by Dato' Low Tuck Kwong." },
 ];
 
-export default function PhilosophySection() {
+function FlipCard({ item }) {
+  const [isFlipped, setIsFlipped] = useState(false);
+
   return (
-    <section id="philosophy" className="py-24 bg-[#F4EED6]/30 relative overflow-hidden">
-      <div className="container mx-auto px-6 relative z-10">
-        
-        {/* Header Section */}
-        <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-serif font-bold text-primary mt-3 mb-6">About Us</h2>
-          <div className="w-24 h-1 bg-accent mx-auto mb-8"></div>
-          <div className="text-primary/80 max-w-4xl mx-auto leading-relaxed text-lg">
-            <p className="mb-6">
-              <b>The Dato’ Low Tuck Kwong – Purnomo Yusgiantoro Center (DLTK-PYC) Scholarship</b> <p>is a national program awarded to selected students from universities across Indonesia. At Universitas Gadjah Mada (UGM), the scholarship supports various categories, including academic excellence, non-academic and activist achievements, final project assistance, and PBUB-related non-academic accomplishments.</p>
-            </p>
-            <p> <b>The DLTK-PYC Student Union UGM </b> functions as a collaborative platform for awardees to develop their potential, foster cross-disciplinary engagement, and strengthen the contribution of awardees to the academic community and society.</p>
+    <div 
+      className="relative h-[300px] w-full cursor-pointer"
+      style={{ perspective: "1000px" }}
+      onMouseEnter={() => setIsFlipped(true)}
+      onMouseLeave={() => setIsFlipped(false)}
+    >
+      <motion.div
+        className="relative w-full h-full text-center"
+        style={{ transformStyle: "preserve-3d" }}
+        animate={{ rotateY: isFlipped ? 180 : 0 }}
+        transition={{ duration: 0.6, ease: "easeInOut" }}
+      >
+        {/* SISI DEPAN (FRONT) */}
+        <div 
+          className="absolute w-full h-full bg-white rounded-[2rem] shadow-md border border-[#004A73]/10 flex flex-col items-center justify-center p-8"
+          style={{ backfaceVisibility: "hidden" }}
+        >
+          <div className="w-24 h-24 bg-[#004A73] rounded-2xl flex items-center justify-center p-4 shadow-lg mb-6">
+            <img src={item.image} alt={item.title} className="w-full h-full object-contain" />
+          </div>
+          <h3 className="text-xl font-bold text-[#004A73]">{item.title}</h3>
+          <div className="mt-4 flex items-center gap-2 text-[#E1AD1B] text-[10px] font-black uppercase tracking-widest">
+            <span className="w-8 h-[1px] bg-[#E1AD1B]"></span>
+            See Philosophy
+            <span className="w-8 h-[1px] bg-[#E1AD1B]"></span>
           </div>
         </div>
 
-        {/* Logo Elements Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-24">
+        {/* SISI BELAKANG (BACK) */}
+        <div 
+          className="absolute w-full h-full bg-[#004A73] rounded-[2rem] p-8 flex flex-col justify-center items-center border-2 border-[#E1AD1B]/30"
+          style={{ 
+            backfaceVisibility: "hidden", 
+            transform: "rotateY(180deg)" 
+          }}
+        >
+          <h3 className="text-lg font-bold text-[#E1AD1B] mb-4">{item.title}</h3>
+          <p className="text-white/90 text-[14px] leading-relaxed text-justify italic font-light">
+            "{item.description}"
+          </p>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+export default function PhilosophySection() {
+  return (
+    <section id="philosophy" className="py-24 bg-[#F5EED6]/50">
+      <div className="container mx-auto px-6 max-w-7xl">
+        
+        {/* Header Section */}
+        <div className="text-center mb-20">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-5xl font-serif font-bold text-[#004A73] mb-6"
+          >
+            About Us
+          </motion.h2>
+          <div className="w-20 h-1.5 bg-[#E1AD1B] mx-auto mb-10 rounded-full"></div>
+          
+          <div className="text-[#3E3E3E] max-w-4xl mx-auto leading-relaxed text-lg">
+            <p className="mb-6">
+              <span className="font-bold text-[#004A73]">The Dato’ Low Tuck Kwong – Purnomo Yusgiantoro Center (DLTK-PYC) Scholarship</span> is a national program awarded to selected students from universities across Indonesia.
+            </p>
+            <p> 
+              <span className="font-bold text-[#004A73]">The DLTK-PYC Student Union UGM</span> functions as a collaborative platform for awardees to develop their potential and strengthen their contribution to society.
+            </p>
+          </div>
+        </div>
+
+        {/* Flip Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-32">
           {elementPhilosophy.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="flex gap-6 p-8 bg-white rounded-2xl shadow-sm border border-primary/5 items-start hover:shadow-md transition-shadow"
-            >
-              {/* Logo Box changed to Navy Blue (#004A73) */}
-              <div className="flex-shrink-0 w-24 h-24 bg-[#004A73] rounded-xl flex items-center justify-center p-3 shadow-lg">
-                <img 
-                  src={item.image} 
-                  alt={item.title} 
-                  className="w-full h-full object-contain" 
-                />
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold text-primary mb-3">{item.title}</h3>
-                <p className="text-primary/70 text-base leading-relaxed">{item.description}</p>
-              </div>
-            </motion.div>
+            <FlipCard key={index} item={item} />
           ))}
         </div>
 
         {/* Visual Palette Section */}
-        <div className="bg-primary rounded-[2.5rem] p-12 md:p-20 text-white relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
+        <div className="bg-[#004A73] rounded-[3rem] p-12 md:p-20 text-white relative overflow-hidden shadow-2xl border-b-8 border-[#E1AD1B]">
+          {/* Decorative Blur */}
+          <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#E1AD1B]/20 rounded-full blur-[80px]"></div>
+          
           <h3 className="text-3xl md:text-4xl font-serif font-bold mb-16 text-center">Visual Philosophy</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
             {colorPhilosophy.map((item, index) => (
               <motion.div 
                 key={index}
-                whileHover={{ y: -8 }}
-                className="text-center"
+                whileHover={{ y: -10 }}
+                className="flex flex-col items-center text-center"
               >
                 <div 
-                  className="w-24 h-24 mx-auto rounded-3xl mb-8 shadow-2xl border-4 border-white/20"
+                  className="w-20 h-20 rounded-2xl mb-6 shadow-xl border-4 border-white/10"
                   style={{ backgroundColor: item.color }}
                 ></div>
-                <h4 className="text-accent text-xl font-bold mb-3 tracking-wide">{item.name}</h4>
-                <p className="text-white/80 text-sm leading-relaxed px-4 italic">"{item.meaning}"</p>
+                <h4 className="text-[#E1AD1B] text-xl font-bold mb-3 uppercase tracking-tighter">{item.name}</h4>
+                <p className="text-white/70 text-sm leading-relaxed px-2 font-light italic">"{item.meaning}"</p>
               </motion.div>
             ))}
           </div>

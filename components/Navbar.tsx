@@ -10,7 +10,7 @@ const navLinks = [
   { name: "Profile", href: "#profile" },
   { name: "Philosophy", href: "#philosophy" },
   { name: "Statistics", href: "#statistics" },
-  { name: "Leadership", href: "#leadership" },
+  { name: "Divisions", href: "#leadership" },
   { name: "Programs", href: "#programs" },
   { name: "Aspirations", href: "#aspirations" },
 ];
